@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAVNERYX | Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js" defer></script>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="login-visual">
+            <a class="brand" href="login.html">
+                <span class="brand-mark">Q</span>
+                <span>QAVNERYX</span>
+            </a>
+
+            <div class="visual-content">
+                <span class="eyebrow">BUSINESS MANAGEMENT SYSTEM</span>
+                <h1>One workspace.<br><span>Total control.</span></h1>
+                <p>Manage your people, projects, clients and business operations from one intelligent workspace.</p>
+            </div>
+
+            <div class="visual-footer">© 2026 QAVNERYX. All rights reserved.</div>
+        </section>
+
+        <section class="login-area">
+            <div class="login-card">
+                <div class="mobile-brand">
+                    <span class="brand-mark">Q</span>
+                    <strong>QAVNERYX</strong>
+                </div>
+
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Sign in to your account</h2>
+                <p class="subtitle">Enter your credentials to access your workspace.</p>
+
+                <form id="loginForm">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="name@company.com" autocomplete="username" required>
+
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" id="togglePassword">Show</button>
+                    </div>
+
+                    <div id="loginMessage" class="login-message" role="alert"></div>
+
+                    <button type="submit" id="loginButton" class="submit-button">
+                        <span>Sign In</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div class="secure-note">
+                    <span class="secure-dot"></span>
+                    Secure access to your workspace
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

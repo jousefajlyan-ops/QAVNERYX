@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QAVNERYX | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">Q</span>
+            <span class="brand-name">QAVNERYX</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="nav-menu">
+            <a class="nav-link active" href="index.html">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="employees/index.html">
+                <i data-lucide="users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a class="nav-link" href="departments/index.html">
+                <i data-lucide="building-2"></i>
+                <span>Departments</span>
+            </a>
+
+            <a class="nav-link" href="projects/index.html">
+                <i data-lucide="briefcase-business"></i>
+                <span>Projects</span>
+            </a>
+
+            <a class="nav-link" href="clients/index.html">
+                <i data-lucide="handshake"></i>
+                <span>Clients</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <nav class="nav-menu">
+            <a class="nav-link" href="finance/index.html">
+                <i data-lucide="wallet"></i>
+                <span>Finance</span>
+            </a>
+
+            <a class="nav-link" href="inventory/index.html">
+                <i data-lucide="package"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a class="nav-link" href="purchases/index.html">
+                <i data-lucide="shopping-cart"></i>
+                <span>Purchases</span>
+            </a>
+
+            <a class="nav-link" href="documents/index.html">
+                <i data-lucide="folder-open"></i>
+                <span>Documents</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+
+        <nav class="nav-menu">
+            <a class="nav-link" href="analytics/index.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a class="nav-link" href="communication/index.html">
+                <i data-lucide="messages-square"></i>
+                <span>Communication</span>
+            </a>
+
+            <a class="nav-link" href="settings/index.html">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a class="nav-link" href="help/index.html">
+                <i data-lucide="circle-help"></i>
+                <span>Help Center</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-profile">
+                <div class="avatar">QA</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+
+                <i data-lucide="more-horizontal"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace
+                    <span>/</span>
+                    <strong>Dashboard</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span></span>
+                    System Operational
+                </div>
+
+                <button
+                    class="icon-button notification-button"
+                    aria-label="Notifications"
+                >
+                    <i data-lucide="bell"></i>
+                    <b></b>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="avatar">QA</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div>
+                    <div class="eyebrow">OVERVIEW</div>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Monitor your business performance and manage your operations.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+
+                    <span class="current-date" id="currentDate"></span>
+
+                    <button class="primary-button" id="refreshDashboard">
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh Data
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+
+                        <div class="stat-icon revenue-icon">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="dashboardRevenue">EGP 0.00</h2>
+
+                    <div class="stat-foot">
+                        <span class="stat-note">Recorded income</span>
+                        <span class="stat-tag">FINANCE</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Employees</span>
+
+                        <div class="stat-icon employees-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="dashboardTotalEmployees">0</h2>
+
+                    <div class="stat-foot">
+                        <span class="stat-note">Registered employees</span>
+                        <span class="stat-tag">PEOPLE</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Active Projects</span>
+
+                        <div class="stat-icon projects-icon">
+                            <i data-lucide="briefcase-business"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="dashboardActiveProjects">0</h2>
+
+                    <div class="stat-foot">
+                        <span class="stat-note">Projects in progress</span>
+                        <span class="stat-tag">PROJECTS</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Expenses</span>
+
+                        <div class="stat-icon expenses-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="dashboardExpenses">EGP 0.00</h2>
+
+                    <div class="stat-foot">
+                        <span class="stat-note">Recorded expenses</span>
+                        <span class="stat-tag">FINANCE</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- DASHBOARD GRID -->
+            <section class="dashboard-grid">
+
+                <!-- FINANCIAL OVERVIEW -->
+                <article class="panel financial-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Financial Overview</h3>
+
+                            <p>
+                                Income and expenses over the last six months
+                            </p>
+                        </div>
+
+                        <span class="panel-badge">
+                            <span></span>
+                            Live data
+                        </span>
+
+                    </div>
+
+                    <div class="chart-legend">
+                        <span>
+                            <i class="legend-income"></i>
+                            Income
+                        </span>
+
+                        <span>
+                            <i class="legend-expense"></i>
+                            Expenses
+                        </span>
+                    </div>
+
+                    <div class="chart-placeholder">
+
+                        <!-- Chart.js renders the financial chart here -->
+                        <canvas
+                            id="dashboardFinancialChart"
+                            aria-label="Income and expenses over the last six months"
+                            role="img"
+                        ></canvas>
+
+                    </div>
+
+                </article>
+
+                <!-- RECENT ACTIVITY -->
+                <article class="panel activity-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Recent Activity</h3>
+
+                            <p>
+                                Latest records across your workspace
+                            </p>
+                        </div>
+
+                        <span class="activity-count" id="activityCount">
+                            0
+                        </span>
+
+                    </div>
+
+                    <div class="activity-list">
+
+                        <div class="activity-empty">
+                            Loading activity...
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ACTIVE PROJECTS -->
+            <section class="panel projects-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Active Projects</h3>
+
+                        <p>
+                            Track projects currently in progress
+                        </p>
+                    </div>
+
+                    <a href="projects/index.html" class="text-link">
+                        View all projects
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PROJECT NAME</th>
+                                <th>CLIENT</th>
+                                <th>MANAGER</th>
+                                <th>PROGRESS</th>
+                                <th>DEADLINE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="dashboard-empty">
+                                    Loading projects...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <span>
+                    © 2026 QAVNERYX. All rights reserved.
+                </span>
+
+                <span>
+                    Business Management System
+                    <b>•</b>
+                    Dashboard
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+</body>
+</html>
